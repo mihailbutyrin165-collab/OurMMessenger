@@ -1,0 +1,42 @@
+name: OurMMessenger
+options:
+  bundleIdPrefix: ru.ourmmessenger
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  OurMMessenger:
+    type: application
+    platform: iOS
+    sources:
+      - path: OurMMessenger
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ru.ourmmessenger.ios
+        INFOPLIST_FILE: OurMMessenger/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+
+schemes:
+  OurMMessenger:
+    build:
+      targets:
+        OurMMessenger: all
+    run:
+      config: Debug
+    archive:
+      config: Release
